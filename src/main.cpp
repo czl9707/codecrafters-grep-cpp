@@ -1,14 +1,6 @@
 #include <iostream>
 #include <string>
-
-bool match_pattern(const std::string& input_line, const std::string& pattern) {
-    if (pattern.length() == 1) {
-        return input_line.find(pattern) != std::string::npos;
-    }
-    else {
-        throw std::runtime_error("Unhandled pattern " + pattern);
-    }
-}
+#include "matcher.h"
 
 int main(int argc, char* argv[]) {
     std::cout << std::unitbuf;
@@ -31,7 +23,9 @@ int main(int argc, char* argv[]) {
     std::getline(std::cin, input_line);
     
     try {
-        if (match_pattern(input_line, pattern)) {
+        auto mathcer = matcher::Matcher::fromPattern(pattern);
+
+        if (mathcer->matchPattern(input_line)) {
             return 0;
         } else {
             return 1;
