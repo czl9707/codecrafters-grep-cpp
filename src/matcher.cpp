@@ -1,4 +1,5 @@
 #include <memory>
+#include <iostream>
 #include "matcher.h"
 #include "literalCharMatcher.h"
 #include "charClassesMatcher.h"
@@ -17,6 +18,7 @@ namespace matcher
         return std::make_unique<matcher::LiteralCharMatcher>(pattern[0]);
     }
     else {
+        std::cerr << "Not implemented Matcher" << std::endl;
         throw std::runtime_error("Not implemented Matcher");
     }
 }

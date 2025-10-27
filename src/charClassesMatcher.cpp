@@ -12,7 +12,7 @@ CharClassesMatcher::CharClassesMatcher(const std::string& collection):
 
 bool CharClassesMatcher::matchPattern(const std::string& input_line) const 
 {
-    return input_line.find_first_of(this->_charCollection);
+    return input_line.find_first_of(this->_charCollection) == std::string::npos ? false : true;
 }
 
 DigitsClassesMatcher::DigitsClassesMatcher():
